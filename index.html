@@ -1,186 +1,374 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Shubham Logistics and Transport | Trucks on rent in Patna, Bihar</title>
-<meta name="claude:search" content="Website of Shubham Logistics and Transport, a Patna-based transport business that arranges trucks and commercial vehicles anywhere in Bihar. Visitors browse the vehicle types from Tata Ace to trailers, read how booking works, and ask for a price on WhatsApp. Styled like a highway signboard in green, yellow and asphalt grey, in English.">
-<meta name="description" content="Truck, pickup, container and trailer arrangement across Bihar from Patna. Call or WhatsApp for a price.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shubham Logistics and Transport | Patna, Bihar</title>
+<meta name="description" content="Truck, pickup, container and trailer transport services from Patna across Bihar. Book your vehicle with Shubham Logistics and Transport.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root{--bg:#f3f5f1;--surface:#fff;--ink:#1b1d1f;--muted:#5a625c;--line:#d9ded6;--green:#0e5a3a;--green-ink:#fff;--yellow:#f5b700;--yellow-ink:#1b1d1f;--sign:#0e5a3a;
-padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121412;--surface:#1b1e1b;--ink:#eef1ec;--muted:#a4aca4;--line:#2f352f;--green:#2fa56f;--green-ink:#08150e;--sign:#0e5a3a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#121412;--surface:#1b1e1b;--ink:#eef1ec;--muted:#a4aca4;--line:#2f352f;--green:#2fa56f;--green-ink:#08150e;--sign:#0e5a3a;color-scheme:dark}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Mukta,"Noto Sans Devanagari",system-ui,sans-serif;font-size:17px;line-height:1.6}
-h1,h2,h3{font-family:"Baloo 2",Mukta,system-ui,sans-serif;line-height:1.15;margin:0}
-a{color:inherit}.wrap{width:min(1080px,92%);margin:auto}
-:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--surface);border-bottom:4px solid var(--yellow)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0}
-.brand{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:19px;text-decoration:none;line-height:1.1}
-.brand small{display:block;font-family:Mukta,sans-serif;font-weight:600;font-size:12px;color:var(--muted)}
-.links{display:flex;gap:20px;font-weight:600;font-size:15px}.links a{text-decoration:none}.links a:hover{color:var(--green)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:8px;font-weight:700;text-decoration:none;border:2px solid transparent;font:inherit;font-weight:700;cursor:pointer}
-.call{background:var(--yellow);color:var(--yellow-ink)}.wa{background:var(--green);color:var(--green-ink)}
-.ghost{border-color:var(--ink);color:var(--ink)}
-.hero{padding:56px 0 64px}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
-.hero h1{font-size:clamp(38px,6vw,64px);font-weight:800}
-.hero p{max-width:34em;color:var(--muted);margin:16px 0 26px}
-.actions{display:flex;gap:12px;flex-wrap:wrap}
-.sign{background:var(--sign);color:#fff;border:6px solid #fff;outline:3px solid var(--sign);border-radius:14px;padding:22px 24px;box-shadow:0 18px 40px #0004;font-family:"Baloo 2",sans-serif;font-weight:600}
-.sign .top{font-size:14px;opacity:.85;border-bottom:2px solid #ffffff55;padding-bottom:8px;margin-bottom:6px;font-family:Mukta,sans-serif}
-.row{display:flex;justify-content:space-between;align-items:center;font-size:25px;padding:6px 0;border-bottom:1px dashed #ffffff40}
-.row:last-of-type{border:0}.row b{color:var(--yellow);font-size:24px}
-.sign .foot{margin-top:10px;background:var(--yellow);color:#1b1d1f;border-radius:6px;padding:6px 12px;font-size:17px;text-align:center}
-section{padding:60px 0}
-.head{max-width:620px;margin-bottom:28px}.head h2{font-size:clamp(28px,4vw,40px);font-weight:800}.head p{color:var(--muted);margin:8px 0 0}
-.band{background:var(--surface);border-block:1px solid var(--line)}
-.fleet{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-.v{background:var(--bg);border:1px solid var(--line);border-left:6px solid var(--yellow);border-radius:8px;padding:13px 15px}
-.v h3{font-size:19px;font-weight:600}.v span{color:var(--muted);font-size:14px}
-.note{color:var(--muted);font-size:14px;margin-top:16px}
-.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px}
-.svc div{padding:16px 0;border-top:1px solid var(--line)}.svc h3{font-size:21px}.svc p{margin:4px 0 0;color:var(--muted);font-size:15px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
-.step{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;position:relative}
-.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--yellow);color:#1b1d1f;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:20px;margin-bottom:10px}
-.step h3{font-size:21px}.step p{margin:6px 0 0;color:var(--muted);font-size:15px}
-details{border-top:1px solid var(--line);padding:14px 0}details:last-of-type{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font-weight:700;font-size:18px}details p{margin:8px 0 0;color:var(--muted)}
-.contact{background:var(--green);color:var(--green-ink)}
-:root[data-theme="dark"] .contact{background:#16301f;color:#eef1ec}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .contact{background:#16301f;color:#eef1ec}}
-.cg{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
-.contact .head p{color:inherit;opacity:.85}
-.det{display:grid;gap:10px;margin-top:20px}.det a,.det div{display:block;background:#ffffff1c;border-radius:8px;padding:11px 14px;text-decoration:none;overflow-wrap:anywhere}
-.det small{display:block;opacity:.8;font-size:13px}.det strong{font-size:18px}
-form{background:var(--surface);color:var(--ink);border-radius:12px;padding:24px}
-form h3{font-size:24px;margin-bottom:4px}
-label{display:block;font-weight:700;font-size:15px;margin:14px 0 5px}
-input,select,textarea{width:100%;padding:12px;border:2px solid var(--line);border-radius:8px;font:inherit;background:var(--bg);color:var(--ink)}
-textarea{min-height:84px;resize:vertical}
-form .btn{width:100%;justify-content:center;margin-top:18px}
-.fine{font-size:13px;color:var(--muted);margin:10px 0 0}
-footer{padding:26px 0 90px;font-size:14px;color:var(--muted)}
-.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.bar{display:none}
-@media(max-width:780px){
-.links{display:none}.hero{padding:34px 0 44px}.hero-grid,.cg,.svc,.steps{grid-template-columns:1fr}
-.svc{gap:0}.row{font-size:21px}section{padding:46px 0}
-.bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:10;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line)}
-.bar .btn{justify-content:center;padding:12px 8px}
-.nav .call{display:none}
+:root{
+--navy:#101e35;
+--navy2:#182d4b;
+--orange:#ff8a24;
+--bg:#f4f6f9;
+--white:#fff;
+--ink:#172338;
+--muted:#657187;
+--line:#e1e6ed;
 }
-@media(prefers-reduced-motion:no-preference){.sign{animation:rise .7s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,92%);margin:auto}
+h1,h2,h3,p{margin-top:0}
+header{background:var(--navy);color:white;position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:15px 0}
+.brand{font-size:18px;font-weight:800;line-height:1.2}
+.brand small{display:block;color:#c5d0df;font-size:11px;font-weight:500}
+.links{display:flex;gap:22px;font-size:13px;font-weight:700}
+.links a:hover{color:var(--orange)}
+.btn{display:inline-block;border:0;border-radius:7px;padding:13px 20px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;text-align:center}
+.orange{background:var(--orange);color:#172338}
+.whitebtn{background:white;color:var(--navy)}
+.whatsapp{background:#159b60;color:white}
+.hero{background:linear-gradient(110deg,#101e35 0%,#182d4b 60%,#243d5d 100%);color:white;padding:65px 0}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}
+.tag{display:inline-block;background:#ffffff18;color:#ffb36e;padding:7px 12px;border-radius:30px;font-size:12px;font-weight:800;margin-bottom:17px}
+.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.12;margin-bottom:18px}
+.hero h1 span{color:var(--orange)}
+.hero p{color:#d0d9e6;max-width:520px;font-size:15px;margin-bottom:25px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-image{width:100%;height:350px;object-fit:cover;border-radius:15px;border:4px solid #ffffff20;box-shadow:0 20px 45px #0005}
+section{padding:65px 0}
+.section-head{text-align:center;max-width:650px;margin:0 auto 32px}
+.section-head h2{font-size:clamp(27px,4vw,38px);color:var(--navy);margin-bottom:8px}
+.section-head p{color:var(--muted);font-size:14px}
+.stats{background:white;border-bottom:1px solid var(--line)}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:23px 0;text-align:center}
+.stat strong{display:block;color:var(--navy);font-size:22px}
+.stat span{font-size:12px;color:var(--muted)}
+.fleet{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.vehicle{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.2s}
+.vehicle:hover{transform:translateY(-4px);box-shadow:0 12px 25px #14233b15}
+.vehicle img{width:100%;height:155px;object-fit:cover;display:block}
+.vehicle-info{padding:15px}
+.vehicle h3{font-size:16px;color:var(--navy);margin-bottom:4px}
+.vehicle p{font-size:12px;color:var(--muted);margin:0}
+.band{background:white}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.service{padding:22px;background:var(--bg);border-radius:10px;border-left:4px solid var(--orange)}
+.service h3{font-size:16px;color:var(--navy);margin-bottom:5px}
+.service p{font-size:13px;color:var(--muted);margin:0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:white;padding:22px;border:1px solid var(--line);border-radius:12px}
+.number{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--orange);font-weight:800;margin-bottom:12px}
+.step h3{font-size:17px;color:var(--navy)}
+.step p{font-size:13px;color:var(--muted);margin:0}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{font-weight:800;cursor:pointer;color:var(--navy)}
+details p{color:var(--muted);font-size:14px;margin:10px 0 0}
+.contact{background:var(--navy);color:white}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.contact h2{font-size:34px}
+.contact-copy{color:#c6d1df;font-size:14px}
+.contact-info{margin-top:25px;display:grid;gap:12px}
+.contact-info div{background:#ffffff12;padding:13px;border-radius:8px}
+.contact-info small{display:block;color:#bdc9d8}
+.contact-info strong{overflow-wrap:anywhere}
+form{background:white;color:var(--ink);padding:25px;border-radius:13px}
+form h3{font-size:23px;color:var(--navy);margin-bottom:5px}
+label{display:block;font-size:13px;font-weight:800;margin:13px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d8dee8;border-radius:7px;background:#f8f9fb;font:inherit;font-size:14px;color:var(--ink)}
+textarea{min-height:85px;resize:vertical}
+form button{width:100%;margin-top:17px}
+.fine{font-size:11px;color:#718096;margin:10px 0 0}
+footer{background:#0b172a;color:#b8c4d4;padding:25px 0 85px;font-size:12px}
+.footer-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mobile-bar{display:none}
+@media(max-width:760px){
+.nav{padding:12px 0}
+.links{display:none}
+.nav .btn{padding:10px;font-size:12px}
+.hero{padding:42px 0}
+.hero-grid,.contact-grid{grid-template-columns:1fr}
+.hero-image{height:230px}
+section{padding:48px 0}
+.fleet{grid-template-columns:repeat(2,1fr);gap:11px}
+.vehicle img{height:120px}
+.vehicle-info{padding:11px}
+.vehicle h3{font-size:14px}
+.services{grid-template-columns:1fr 1fr}
+.steps{grid-template-columns:1fr}
+.stats-grid{gap:5px}
+.stat strong{font-size:18px}
+.stat span{font-size:10px}
+.mobile-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;bottom:0;left:0;right:0;padding:10px;background:white;z-index:30;box-shadow:0 -3px 15px #0002}
+.mobile-bar .btn{padding:12px 5px}
+}
+@media(max-width:380px){
+.fleet,.services{grid-template-columns:1fr}
+}
 </style>
 </head>
+
 <body>
-<header><div class="wrap nav">
-<a class="brand" href="#top">Shubham Logistics and Transport<small>Patna, Bihar</small></a>
-<nav class="links" aria-label="Main"><a href="#fleet">Vehicles</a><a href="#services">Services</a><a href="#process">How it works</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
-<a class="btn call" href="tel:+918083182499">Call 80831 82499</a>
-</div></header>
+
+<header>
+<div class="wrap nav">
+<a class="brand" href="#top">SHUBHAM LOGISTICS
+<small>AND TRANSPORT | PATNA, BIHAR</small></a>
+<nav class="links">
+<a href="#fleet">Vehicles</a>
+<a href="#services">Services</a>
+<a href="#process">How It Works</a>
+<a href="#faq">FAQ</a>
+<a href="#contact">Contact</a>
+</nav>
+<a class="btn orange" href="tel:+918083182499">Call Now</a>
+</div>
+</header>
 
 <main id="top">
-<section class="hero"><div class="wrap hero-grid">
+
+<section class="hero">
+<div class="wrap hero-grid">
 <div>
-<h1>A truck for every load, anywhere in Bihar.</h1>
-<p>From Tata Ace to trailers and containers, we arrange the right vehicle for your goods. Tell us where the load is going and how much it weighs, and we will tell you the price.</p>
+<div class="tag">YOUR TRANSPORT PARTNER IN BIHAR</div>
+<h1>Moving Your Goods.<br><span>Moving Your Business.</span></h1>
+<p>From mini trucks to heavy trailers, we arrange the right commercial vehicle for your goods. Reliable transport solutions from Patna across Bihar.</p>
 <div class="actions">
-<a class="btn call" href="tel:+918083182499">Call now</a>
-<a class="btn wa" href="https://wa.me/918083182499?text=Hello%20Shubham%20Logistics%2C%20I%20need%20a%20price%20for%20a%20vehicle." target="_blank" rel="noopener">Get a price on WhatsApp</a>
+<a class="btn orange" href="tel:+918083182499">Call Now</a>
+<a class="btn whitebtn" href="https://wa.me/918083182499" target="_blank" rel="noopener">WhatsApp Us</a>
 </div>
 </div>
-<div class="sign" role="img" aria-label="Signboard showing routes from Patna across Bihar">
-<div class="top">Leaving Patna</div>
-<div class="row"><span>Gaya</span><b>&rarr;</b></div>
-<div class="row"><span>Muzaffarpur</span><b>&rarr;</b></div>
-<div class="row"><span>Bhagalpur</span><b>&rarr;</b></div>
-<div class="row"><span>Darbhanga</span><b>&rarr;</b></div>
-<div class="row"><span>Purnia</span><b>&rarr;</b></div>
-<div class="foot">All of Bihar covered</div>
+<img class="hero-image" src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1100&q=85" alt="Heavy cargo truck on highway">
 </div>
-</div></section>
+</section>
 
-<section class="band" id="fleet"><div class="wrap">
-<div class="head"><h2>Which vehicle do you need?</h2><p>Pick a vehicle by load size. If you are not sure, tell us the weight and we will suggest the right one.</p></div>
+<div class="stats">
+<div class="wrap stats-grid">
+<div class="stat"><strong>Patna</strong><span>Our Base Location</span></div>
+<div class="stat"><strong>Across Bihar</strong><span>Service Coverage</span></div>
+<div class="stat"><strong>Multiple Vehicles</strong><span>Transport Options</span></div>
+</div>
+</div>
+
+<section class="band" id="fleet">
+<div class="wrap">
+<div class="section-head">
+<h2>Our Vehicle Fleet</h2>
+<p>Choose the right vehicle for your goods. Not sure? Contact us for assistance.</p>
+</div>
 <div class="fleet">
-<div class="v"><h3>Tata Ace / Mini Truck</h3><span>About 0.5–0.75 ton</span></div>
-<div class="v"><h3>Bolero / Pickup</h3><span>About 1–1.5 ton</span></div>
-<div class="v"><h3>Tata 407</h3><span>About 2–3 ton</span></div>
-<div class="v"><h3>14 Feet Truck</h3><span>About 4–5 ton</span></div>
-<div class="v"><h3>17 Feet Truck</h3><span>About 6–7 ton</span></div>
-<div class="v"><h3>19 Feet Truck</h3><span>About 7–9 ton</span></div>
-<div class="v"><h3>22 Feet Truck</h3><span>About 9–12 ton</span></div>
-<div class="v"><h3>24 / 32 Feet Truck</h3><span>As per RC</span></div>
-<div class="v"><h3>Container Truck</h3><span>As per RC</span></div>
-<div class="v"><h3>Open Body Truck</h3><span>As per RC</span></div>
-<div class="v"><h3>Trailer</h3><span>As per RC</span></div>
-<div class="v"><h3>Dumper</h3><span>As per RC</span></div>
-<div class="v"><h3>Tanker</h3><span>As per RC</span></div>
-<div class="v"><h3>Tractor Trolley</h3><span>As per RC</span></div>
+
+<div class="vehicle">
+<img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=700&q=80" alt="Mini cargo truck">
+<div class="vehicle-info"><h3>Tata Ace / Mini Truck</h3><p>Approx. 0.5–0.75 ton</p></div>
 </div>
-<p class="note">Capacities are approximate. A vehicle's actual capacity is set by its RC and permit. We confirm whether a vehicle is available when you book.</p>
-</div></section>
 
-<section id="services"><div class="wrap">
-<div class="head"><h2>What we do</h2></div>
-<div class="svc">
-<div><h3>Full Truck Load (FTL)</h3><p>A full vehicle for your goods only.</p></div>
-<div><h3>Part Truck Load (PTL)</h3><p>For smaller loads, pay for the space you use.</p></div>
-<div><h3>Factory and warehouse transport</h3><p>Moving goods to and from factories and warehouses.</p></div>
-<div><h3>Local delivery</h3><p>Deliveries in and around Patna with small vehicles.</p></div>
-<div><h3>Regular contract transport</h3><p>A fixed arrangement for daily or weekly work.</p></div>
-<div><h3>Intercity goods movement</h3><p>Goods from one city to another.</p></div>
-</div></div></section>
+<div class="vehicle">
+<img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=700&q=80" alt="Pickup truck">
+<div class="vehicle-info"><h3>Bolero / Pickup</h3><p>Approx. 1–1.5 ton</p></div>
+</div>
 
-<section class="band" id="process"><div class="wrap">
-<div class="head"><h2>How booking works</h2></div>
+<div class="vehicle">
+<img src="https://images.unsplash.com/photo-1566933293069-b55c7f326dd4?auto=format&fit=crop&w=700&q=80" alt="Medium goods truck">
+<div class="vehicle-info"><h3>Tata 407</h3><p>Approx. 2–3 ton</p></div>
+</div>
+
+<div class="vehicle">
+<img src="https://images.unsplash.com/photo-1591768793355-74d04bb6608f?auto=format&fit=crop&w=700&q=80" alt="Cargo truck">
+<div class="vehicle-info"><h3>14 / 17 Feet Truck</h3><p>Approx. 4–7 ton</p></div>
+</div>
+
+<div class="vehicle">
+<img src="https://images.unsplash.com/photo-1586191582151-f73872dfd183?auto=format&fit=crop&w=700&q=80" alt="Large transport truck">
+<div class="vehicle-info"><h3>19 / 22 / 24 Feet Truck</h3><p>Capacity as per RC</p></div>
+</div>
+
+<div class="vehicle">
+<img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=700&q=80" alt="Container freight transport">
+<div class="vehicle-info"><h3>Container Truck</h3><p>Capacity as per RC</p></div>
+</div>
+
+<div class="vehicle">
+<img src="https://images.unsplash.com/photo-1592833159155-c62df1b65634?auto=format&fit=crop&w=700&q=80" alt="Open body truck">
+<div class="vehicle-info"><h3>Open Body Truck</h3><p>Capacity as per RC</p></div>
+</div>
+
+<div class="vehicle">
+<img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=700&q=80" alt="Heavy trailer truck">
+<div class="vehicle-info"><h3>Trailer</h3><p>Heavy goods transport</p></div>
+</div>
+
+<div class="vehicle">
+<img src="https://images.unsplash.com/photo-1586191582056-b7f3d5c8b3f1?auto=format&fit=crop&w=700&q=80" alt="Commercial transport vehicle">
+<div class="vehicle-info"><h3>Dumper / Tanker / Tractor Trolley</h3><p>Availability on request</p></div>
+</div>
+
+</div>
+<p class="fine">Vehicle capacities are approximate. Actual capacity depends on the vehicle registration certificate (RC) and permit.</p>
+</div>
+</section>
+
+<section id="services">
+<div class="wrap">
+<div class="section-head">
+<h2>Our Transport Services</h2>
+<p>Transport solutions for businesses, traders and individual customers.</p>
+</div>
+<div class="services">
+<div class="service"><h3>Full Truck Load (FTL)</h3><p>A dedicated vehicle for your goods.</p></div>
+<div class="service"><h3>Part Truck Load (PTL)</h3><p>Transport for smaller loads.</p></div>
+<div class="service"><h3>Factory & Warehouse</h3><p>Goods movement for factories and warehouses.</p></div>
+<div class="service"><h3>Local Delivery</h3><p>Local delivery in and around Patna.</p></div>
+<div class="service"><h3>Regular Contracts</h3><p>Daily, weekly or regular transport arrangements.</p></div>
+<div class="service"><h3>Intercity Transport</h3><p>Goods movement between cities across Bihar.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="process">
+<div class="wrap">
+<div class="section-head"><h2>How Booking Works</h2></div>
 <div class="steps">
-<div class="step"><h3>Share your load details</h3><p>Pickup and drop location, type of goods, approximate weight and date.</p></div>
-<div class="step"><h3>Get a price and confirm</h3><p>We check vehicle availability and tell you the charges.</p></div>
-<div class="step"><h3>Vehicle on the way</h3><p>Once you say yes, the vehicle is sent and you get the updates you need.</p></div>
-</div></div></section>
+<div class="step"><div class="number">1</div><h3>Share Your Details</h3><p>Tell us the route, goods type, approximate weight and required date.</p></div>
+<div class="step"><div class="number">2</div><h3>Get Your Price</h3><p>We check vehicle availability and share the transport charges.</p></div>
+<div class="step"><div class="number">3</div><h3>Confirm Your Booking</h3><p>Once confirmed, the vehicle is arranged for your transport.</p></div>
+</div>
+</div>
+</section>
 
-<section id="faq"><div class="wrap" style="max-width:780px">
-<div class="head"><h2>Common questions</h2></div>
-<details><summary>Is a vehicle always available?</summary><p>Not always. We work through a network of vehicle owners, so availability depends on the date and route. We tell you clearly when you ask for a price.</p></details>
-<details><summary>How is the price decided?</summary><p>It depends on distance, weight of the goods, vehicle type and date. Send full details to get an accurate price.</p></details>
-<details><summary>What should I tell you to get a price?</summary><p>Where the goods are going from and to, what the goods are, the approximate weight and when you need the vehicle.</p></details>
-<details><summary>Where do you provide service?</summary><p>From Patna to all of Bihar.</p></details>
-</div></section>
+<section id="faq">
+<div class="wrap" style="max-width:780px">
+<div class="section-head"><h2>Frequently Asked Questions</h2></div>
+<details><summary>Is a vehicle always available?</summary><p>Availability depends on the date and route. Contact us to confirm.</p></details>
+<details><summary>How is the transport price decided?</summary><p>Price depends on distance, goods weight, vehicle type and date.</p></details>
+<details><summary>Which areas do you serve?</summary><p>We arrange transport from Patna to destinations across Bihar.</p></details>
+<details><summary>How can I book a vehicle?</summary><p>Call us or submit the booking form below. Your booking details will be saved and WhatsApp will open.</p></details>
+</div>
+</section>
 
-<section class="contact" id="contact"><div class="wrap cg">
+<section class="contact" id="contact">
+<div class="wrap contact-grid">
 <div>
-<div class="head" style="margin:0"><h2>Need a price? Tell us now</h2><p>Call us or fill the form. Submitting the form opens WhatsApp with your details.</p></div>
-<div class="det">
-<a href="tel:+918083182499"><small>Call / WhatsApp</small><strong>+91 80831 82499</strong></a>
-<a href="mailto:shubhamlogisticstransport@gmail.com"><small>Email</small><strong>shubhamlogisticstransport@gmail.com</strong></a>
-<div><small>Office</small><strong>Patna, Bihar</strong></div>
-</div></div>
-<form onsubmit="send(event)">
-<h3>Tell us about your load</h3>
-<label for="n">Your name</label><input id="n" required autocomplete="name">
-<label for="p">Mobile number</label><input id="p" required inputmode="tel" autocomplete="tel">
-<label for="r">From and to</label><input id="r" required placeholder="e.g. Patna to Muzaffarpur">
-<label for="v">Vehicle</label>
-<select id="v"><option>Not sure, please suggest</option><option>Tata Ace / Mini Truck</option><option>Bolero / Pickup</option><option>Tata 407</option><option>14 / 17 / 19 / 22 Feet Truck</option><option>24 / 32 Feet Truck</option><option>Container / Trailer</option><option>Open Body / Dumper / Tanker</option><option>Tractor Trolley</option></select>
-<label for="m">Goods and date</label><textarea id="m" placeholder="Type of goods, approximate weight, date needed"></textarea>
-<button class="btn wa" type="submit">Send on WhatsApp</button>
-<p class="fine">This website does not store your information. Submitting only opens WhatsApp.</p>
+<h2>Need a Truck?<br>Let's Get Moving.</h2>
+<p class="contact-copy">Tell us about your goods and route. We will help you find the right vehicle.</p>
+<div class="contact-info">
+<div><small>Call / WhatsApp</small><strong>+91 80831 82499</strong></div>
+<div><small>Email</small><strong>shubhamlogisticstransport@gmail.com</strong></div>
+<div><small>Office Location</small><strong>Patna, Bihar</strong></div>
+</div>
+</div>
+
+<form id="bookingForm" onsubmit="send(event)">
+<h3>Request a Vehicle</h3>
+<p class="fine">Fill in your details to submit a booking request.</p>
+
+<label for="n">Your Name</label>
+<input id="n" required autocomplete="name" placeholder="Enter your name">
+
+<label for="p">Mobile Number</label>
+<input id="p" required inputmode="tel" autocomplete="tel" placeholder="Enter mobile number">
+
+<label for="r">Pickup and Delivery Route</label>
+<input id="r" required placeholder="e.g. Patna to Muzaffarpur">
+
+<label for="v">Vehicle Type</label>
+<select id="v">
+<option>Not sure, please suggest</option>
+<option>Tata Ace / Mini Truck</option>
+<option>Bolero / Pickup</option>
+<option>Tata 407</option>
+<option>14 / 17 / 19 / 22 Feet Truck</option>
+<option>24 / 32 Feet Truck</option>
+<option>Container / Trailer</option>
+<option>Open Body / Dumper / Tanker</option>
+<option>Tractor Trolley</option>
+</select>
+
+<label for="m">Goods Details and Date</label>
+<textarea id="m" placeholder="Goods type, approximate weight and required date"></textarea>
+
+<button class="btn whatsapp" id="submitBtn" type="submit">Submit Booking on WhatsApp</button>
+<p class="fine" id="formMessage">Your booking request will be saved securely and WhatsApp will open.</p>
 </form>
-</div></section>
+</div>
+</section>
+
 </main>
 
-<footer><div class="wrap foot"><div>Shubham Logistics and Transport, Patna, Bihar</div><div>© <span id="y"></span> All rights reserved</div></div></footer>
+<footer>
+<div class="wrap footer-row">
+<div>Shubham Logistics and Transport | Patna, Bihar</div>
+<div>© <span id="y"></span> All Rights Reserved</div>
+</div>
+</footer>
 
-<div class="bar"><a class="btn call" href="tel:+918083182499">Call now</a><a class="btn wa" href="https://wa.me/918083182499?text=Hello%20Shubham%20Logistics%2C%20I%20need%20a%20price%20for%20a%20vehicle." target="_blank" rel="noopener">WhatsApp</a></div>
+<div class="mobile-bar">
+<a class="btn orange" href="tel:+918083182499">Call Now</a>
+<a class="btn whatsapp" href="https://wa.me/918083182499" target="_blank" rel="noopener">WhatsApp</a>
+</div>
 
-const SUPABASE_URL = 'https://mtxfgjmpemacpvwmnzmk.supabase.co/rest/v1/';
-const SUPABASE_KEY = 'sb_publishable_i7p654aY-1uW5rTG57zvxw_KfQ0ikca';
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+
+const SUPABASE_URL='https://mtxfgjmpemacpvwmnzmk.supabase.co';
+const SUPABASE_KEY='sb_publishable_i7p654aY-1uW5rTG57zvxw_KfQ0ikca';
+
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+async function send(e){
+e.preventDefault();
+
+const get=id=>document.getElementById(id).value.trim();
+
+const order={
+customer_name:get('n'),
+mobile:get('p'),
+pickup_location:get('r'),
+delivery_location:'Not specified',
+vehicle_type:get('v'),
+message:get('m')
+};
+
+const btn=document.getElementById('submitBtn');
+const msg=document.getElementById('formMessage');
+
+btn.disabled=true;
+btn.textContent='Submitting...';
+msg.textContent='Please wait. Saving your booking...';
+
+const {error}=await db.from('orders').insert([order]);
+
+if(error){
+console.error(error);
+msg.textContent='Booking could not be saved. Please call us or try again.';
+btn.disabled=false;
+btn.textContent='Submit Booking on WhatsApp';
+return;
+}
+
+const whatsappMessage=
+'New Booking - Shubham Logistics and Transport\n'+
+'Name: '+order.customer_name+'\n'+
+'Mobile: '+order.mobile+'\n'+
+'Route: '+order.pickup_location+'\n'+
+'Vehicle: '+order.vehicle_type+'\n'+
+'Goods / Date: '+order.message;
+
+const whatsappURL='https://wa.me/918083182499?text='+encodeURIComponent(whatsappMessage);
+
+msg.textContent='Booking saved successfully. Opening WhatsApp...';
+window.location.href=whatsappURL;
+}
+</script>
+
 </body>
 </html>
