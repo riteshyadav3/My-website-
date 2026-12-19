@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shubham Logistics | Admin Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5fa;font-family:Arial,sans-serif;color:#172033}
+header{background:#111c30;color:white;padding:20px}
+header h2{margin:0 0 6px}
+main{max-width:1000px;margin:25px auto;padding:15px}
+.card{background:white;padding:20px;border-radius:12px;margin-bottom:18px;box-shadow:0 2px 12px #0001}
+input,button,select{padding:12px;border:1px solid #ccd2df;border-radius:7px;font-size:15px;margin:5px 0;width:100%}
+button{background:#075eea;color:white;border:0;cursor:pointer}
+button:disabled{opacity:.6}
+.logout{background:#333}
+.hidden{display:none}
+.booking{border:1px solid #ddd;padding:15px;border-radius:9px;margin:12px 0;background:white}
+.booking p{margin:8px 0;overflow-wrap:anywhere}
+.small{color:#667085;font-size:13px}
+#loginMsg{overflow-wrap:anywhere}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>Shubham Logistics</h2>
+Admin Dashboard
+</header>
+
+<main>
+
+<section class="card" id="login">
+<h2>Admin Login</h2>
+<input id="email" type="email" placeholder="Admin Email">
+<input id="password" type="password" placeholder="Password">
+<button id="loginBtn" onclick="login()">Login</button>
+<p id="loginMsg"></p>
+</section>
+
+<section id="dashboard" class="hidden">
+
+<div class="card">
+<h2>All Bookings</h2>
+<p id="count">Loading...</p>
+<button onclick="loadOrders()">Refresh Bookings</button>
+<button class="logout" onclick="logout()">Logout</button>
+</div>
+
+<div id="orders"></div>
+
+</section>
+</main>
+
+<script>
+const SUPABASE_URL =
+'https://mtxfgjmpemacpvwmnzmk.supabase.co';
+
+const SUPABASE_KEY =
+'sb_publishable_i7p654aY-1uW5rTG57zvxw_KfQ0ikca';
+
+const db = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+async function login(){
+const email=document.getElementById('email').value.trim();
+const password=document.getElementById('password').value;
+const msg=document.getElementById('loginMsg');
+const btn=document.getElementById('loginBtn');
+
+if(!email || !password){
+msg.textContent='Email aur Password bharein.';
+return;
+}
+
+btn.disabled=true;
+msg.textContent='Logging in...';
+
+const {error}=await db.auth.signInWithPassword({
+email,password
+});
+
+btn.disabled=false;
+
+if(error){
+msg.textContent='Login failed: '+error.message;
+return;
+}
+
+await checkLogin();
+}
+
+async function checkLogin(){
+const {data:{user},error:authError}=await db.auth.getUser();
+
+if(authError || !user)return;
+
+const {data:admin,error}=await db
+.from('admin_users')
+.select('user_id')
+.eq('user_id',user.id)
+.maybeSingle();
+
+if(error || !admin){
+await db.auth.signOut();
+document.getElementById('loginMsg').textContent=
+'Admin access nahi mila.';
+return;
+}
+
+document.getElementById('login').classList.add('hidden');
+document.getElementById('dashboard').classList.remove('hidden');
+
+loadOrders();
+}
+
+async function loadOrders(){
+const box=document.getElementById('orders');
+box.textContent='Loading bookings...';
+
+const {data,error}=await db
+.from('orders')
+.select('*')
+.order('created_at',{ascending:false});
+
+if(error){
+box.textContent='Error: '+error.message;
+return;
+}
+
+document.getElementById('count').textContent=
+'Total Bookings: '+data.length;
+
+box.innerHTML='';
+
+if(data.length===0){
+box.textContent='Abhi koi booking nahi hai.';
+return;
+}
+
+data.forEach(o=>{
+const item=document.createElement('div');
+item.className='booking';
+
+function add(label,value){
+const p=document.createElement('p');
+p.textContent=label+': '+(value||'Not provided');
+item.appendChild(p);
+}
+
+add('Customer',o.customer_name);
+add('Mobile',o.mobile);
+add('Pickup',o.pickup_location);
+add('Delivery',o.delivery_location);
+add('Vehicle',o.vehicle_type);
+add('Goods / Date',o.message);
+add('Booking Date',o.created_at ?
+new Date(o.created_at).toLocaleString('en-IN') : '');
+
+const select=document.createElement('select');
+
+['Pending','Confirmed','Delivered'].forEach(s=>{
+const option=document.createElement('option');
+option.value=s;
+option.textContent=s;
+
+if((o.status||'Pending').toLowerCase()===s.toLowerCase()){
+option.selected=true;
+}
+
+select.appendChild(option);
+});
+
+const btn=document.createElement('button');
+btn.textContent='Update Status';
+
+btn.onclick=async()=>{
+btn.disabled=true;
+
+const {error}=await db
+.from('orders')
+.update({status:select.value})
+.eq('id',o.id);
+
+btn.disabled=false;
+
+if(error){
+alert('Update failed: '+error.message);
+}else{
+alert('Status updated!');
+loadOrders();
+}
+};
+
+item.appendChild(select);
+item.appendChild(btn);
+box.appendChild(item);
+});
+}
+
+async function logout(){
+await db.auth.signOut();
+location.reload();
+}
+
+checkLogin();
+</script>
+
+</body>
+</html>
